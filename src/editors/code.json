@@ -1,0 +1,48 @@
+{
+    "id": "code",
+    "profilesDir": "code/profiles",
+    "settingsPath": "code/settings.json",
+    "includeUuid": false,
+    "extensions": [
+        "ms-vscode-remote.remote-containers",
+        "ms-vscode-remote.remote-wsl",
+        "anthropic.claude-code"
+    ],
+    "settings": {
+        "claudeCode.preferredLocation": "sidebar"
+    },
+    "keybindings": [
+        {
+            "key": "alt+c",
+            "command": "claude-vscode.sidebar.open"
+        }
+    ],
+    "stackExtensions": {
+        "Laravel": [
+            "calebporzio.better-phpunit"
+        ],
+        "Frontend": [
+            "ms-vscode.vscode-typescript-next"
+        ],
+        "Node": [
+            "ms-vscode.vscode-typescript-next"
+        ],
+        "Python": [
+            "ms-python.python",
+            "ms-python.vscode-pylance",
+            "ms-python.debugpy",
+            "ms-toolsai.jupyter"
+        ],
+        "ReactNative": [
+            "msjsdiag.vscode-react-native"
+        ]
+    },
+    "stackSettings": {},
+    "userSettingsExclude": [],
+    "profileSettingsExtras": [
+        "workbench.startupEditor",
+        "chat.disableAIFeatures",
+        "files.autoSave",
+        "telemetry.feedback.enabled"
+    ]
+}

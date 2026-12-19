@@ -4,17 +4,23 @@ Profiles for [Cursor IDE](https://cursor.com) — each bundles extensions, setti
 
 For VS Code, see [VS Code](../code/README.md).
 
-**Import:** `Ctrl+Shift+P` → **Profiles: Import Profile** → select a file from `profiles/`.
+**Import a profile:** `Ctrl+Shift+P` → **Profiles: Import Profile** → select a file from `profiles/`.
+
+**User settings:** Apply [`settings.json`](settings.json) via `Ctrl+Shift+P` → **Preferences: Open User Settings (JSON)**. These apply to every profile as the base layer. Profile-specific settings override these where they conflict.
+
+Profiles are generated from [`../src/`](../src/). After editing the source files, run `node scripts/generate-profiles.mjs` from the repository root.
 
 ---
 
 ## Profiles
 
-| Profile      | File                                     | Purpose                                              |
-| ------------ | ---------------------------------------- | ---------------------------------------------------- |
+| Profile      | File                                | Purpose                                              |
+| ------------ | ----------------------------------- | ---------------------------------------------------- |
 | Default      | `profiles/Default.code-profile`     | Catch-all for misc projects                          |
 | Laravel      | `profiles/Laravel.code-profile`     | PHP · Laravel · Livewire · Inertia/React             |
-| Flutter      | `profiles/Flutter.code-profile`     | Dart · Flutter · Android (Java/Kotlin) · iOS (Swift) |
+| Flutter      | `profiles/Flutter.code-profile`     | Dart · Flutter                                       |
+| Android      | `profiles/Android.code-profile`     | Java · Kotlin · Gradle                               |
+| iOS          | `profiles/iOS.code-profile`         | Swift                                                |
 | Frontend     | `profiles/Frontend.code-profile`    | React · Vue · Svelte · Astro · TypeScript            |
 | React Native | `profiles/ReactNative.code-profile` | React Native · Expo · NativeWind                     |
 | Node         | `profiles/Node.code-profile`        | Node.js · Express · NestJS · Prisma                  |
@@ -28,9 +34,9 @@ General-purpose profile for miscellaneous projects, config editing, and scriptin
 
 ### Extensions (13)
 
-**Formatting:** Prettier
+**Formatting:** Prettier, EditorConfig
 
-**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown All in One, YAML, Material Icon Theme, Color Highlight, Image Preview, DotENV, Docker, Container Tools
+**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown All in One, YAML, Material Icon Theme, Color Highlight, Image Preview, DotENV, Container Tools
 
 ### Settings highlights
 
@@ -52,7 +58,7 @@ Python development — scripts, web backends (Django/FastAPI/Flask), and data wo
 
 **Formatting:** Prettier (for JS/TS files in mixed projects)
 
-**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown All in One, YAML, Material Icon Theme, Color Highlight, Image Preview, DotENV, Docker, Container Tools
+**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown All in One, YAML, Material Icon Theme, Color Highlight, Image Preview, DotENV, Container Tools, EditorConfig
 
 ### Settings highlights
 
@@ -73,7 +79,7 @@ Backend JavaScript/TypeScript development. Covers Express, Fastify, NestJS, and 
 
 **Productivity:** npm Intellisense, Import Cost, Prisma, DotENV
 
-**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown All in One, YAML, Material Icon Theme, Color Highlight, Image Preview, Docker, Container Tools
+**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown All in One, YAML, Material Icon Theme, Color Highlight, Image Preview, Container Tools, EditorConfig
 
 ### Settings highlights
 
@@ -88,33 +94,69 @@ Full-stack Laravel development — PHP backend, Blade templates, Livewire compon
 
 ### Extensions (25)
 
-**PHP & Laravel:** Intelephense, Laravel, Laravel Blade, PHP Debug, PHP CS Fixer, PHP DocBlocker, PHP Namespace Resolver, Better PHPUnit
+**PHP & Laravel:** Intelephense, Laravel, PHP Debug, Laravel Pint, PHPStan, PHPUnit & Pest Test Explorer, PHP DocBlocker, PHP Namespace Resolver
 
 **Frontend:** ES7+ React Snippets, Tailwind CSS IntelliSense, Prettier, Auto Rename Tag, HTML CSS Support
 
-**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown All in One, YAML, Material Icon Theme, Color Highlight, Image Preview, DotENV, Docker, Container Tools
+**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown All in One, YAML, Material Icon Theme, Color Highlight, Image Preview, DotENV, Container Tools, EditorConfig
 
 ### Settings highlights
 
-- Intelephense configured for PHP 8.2 and Laravel stubs
-- PHP formatted with PHP CS Fixer on save
+- Intelephense configured for PHP 8.4 and Laravel stubs
+- PHP formatted with Laravel Pint on save
 - Prettier for JS/JSX/CSS in Inertia/React files
 
 ---
 
 ## Flutter
 
-Cross-platform mobile development with Dart, Flutter, and native platform code (Kotlin, Swift, Java).
+Cross-platform mobile development with Dart and Flutter. Native Android and iOS tooling live in the Android and iOS profiles.
 
-### Extensions (20)
+### Extensions (17)
 
-**Flutter & Dart:** Dart, Flutter, Awesome Flutter Snippets
-
-**Native platforms:** Kotlin, Swift, Java (Red Hat), Gradle
+**Flutter & Dart:** Dart, Flutter, Awesome Flutter Snippets, Pubspec Assist
 
 **Formatting:** Prettier
 
-**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown All in One, YAML, Material Icon Theme, Image Preview, DotENV, Docker, Container Tools
+**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown All in One, YAML, Material Icon Theme, Image Preview, DotENV, Container Tools, EditorConfig
+
+### Settings highlights
+
+- Dart: 2-space indent, 80-char ruler, format on save and on type, organize imports on save
+- Color Highlight is installed and disabled in this profile
+
+---
+
+## Android
+
+Native Android development with Java, Kotlin, and Gradle. Use this profile when editing platform code; Dart and Flutter tooling stay on the Flutter profile.
+
+### Extensions (16)
+
+**Android:** Language Support for Java, Gradle for Java, Kotlin
+
+**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown All in One, YAML, Material Icon Theme, Color Highlight, Image Preview, DotENV, Container Tools, EditorConfig, Prettier
+
+### Settings highlights
+
+- Java/Kotlin: 4-space indent, 120-char rulers
+- Groovy: 4-space indent
+
+---
+
+## iOS
+
+Native iOS development with Swift. Use this profile when editing platform code; Dart and Flutter tooling stay on the Flutter profile.
+
+### Extensions (14)
+
+**iOS:** Swift
+
+**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown All in One, YAML, Material Icon Theme, Color Highlight, Image Preview, DotENV, Container Tools, EditorConfig, Prettier
+
+### Settings highlights
+
+- Swift: 4-space indent, 120-char ruler
 
 ---
 
@@ -122,15 +164,15 @@ Cross-platform mobile development with Dart, Flutter, and native platform code (
 
 JavaScript/TypeScript frontend development. Covers React, Vue, Svelte, Astro, and plain TS/JS.
 
-### Extensions (22)
+### Extensions (21)
 
 **Languages:** ESLint, Svelte, Astro
 
 **Formatting:** Prettier
 
-**Productivity:** ES7+ React Snippets, Tailwind CSS IntelliSense, Auto Rename Tag, HTML CSS Support, npm Intellisense, Import Cost
+**Productivity:** ES7+ React Snippets, Tailwind CSS IntelliSense, Auto Rename Tag, npm Intellisense, Pretty TypeScript Errors
 
-**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown All in One, YAML, Material Icon Theme, Color Highlight, Image Preview, DotENV, Docker, Container Tools
+**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown All in One, YAML, Material Icon Theme, Color Highlight, Image Preview, DotENV, Container Tools, EditorConfig
 
 ### Settings highlights
 
@@ -152,7 +194,7 @@ React Native and Expo development with TypeScript, Tailwind (NativeWind), and ES
 
 **Productivity:** npm Intellisense, DotENV
 
-**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown All in One, YAML, Material Icon Theme, Color Highlight, Image Preview, Docker, Container Tools
+**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown All in One, YAML, Material Icon Theme, Color Highlight, Image Preview, Container Tools, EditorConfig
 
 ### Settings highlights
 
@@ -184,6 +226,7 @@ Every profile includes these tools:
 | `pkief.material-icon-theme`           | File icons                             |
 | `naumovs.color-highlight`             | Inline CSS color swatches              |
 | `kisstkondoros.vscode-gutter-preview` | Image preview in gutter                |
-| `ms-azuretools.vscode-docker`         | Docker management                      |
 | `ms-azuretools.vscode-containers`     | Container tools                        |
 | `mikestead.dotenv`                    | `.env` file syntax highlighting        |
+| `editorconfig.editorconfig`           | EditorConfig formatting rules          |
+| `esbenp.prettier-vscode`              | Prettier formatter                     |

@@ -1,0 +1,86 @@
+{
+    "extensions": [
+        "eamodio.gitlens",
+        "usernamehw.errorlens",
+        "gruntfuggly.todo-tree",
+        "christian-kohler.path-intellisense",
+        "yzhang.markdown-all-in-one",
+        "redhat.vscode-yaml",
+        "pkief.material-icon-theme",
+        "naumovs.color-highlight",
+        "kisstkondoros.vscode-gutter-preview",
+        "mikestead.dotenv",
+        "ms-azuretools.vscode-containers",
+        "editorconfig.editorconfig",
+        "esbenp.prettier-vscode"
+    ],
+    "keybindings": [
+        {
+            "key": "numpad_subtract",
+            "command": "workbench.action.terminal.clear"
+        }
+    ],
+    "settings": {
+        "window.commandCenter": true,
+        "terminal.integrated.defaultProfile.windows": "Git Bash",
+        "workbench.iconTheme": "material-icon-theme",
+        "window.newWindowProfile": "Default",
+        "git.openRepositoryInParentFolders": "never",
+        "editor.stickyScroll.enabled": true,
+        "editor.bracketPairColorization.enabled": true,
+        "editor.guides.bracketPairs": "active",
+        "editor.inlayHints.enabled": "on",
+        "editor.suggest.preview": true,
+        "workbench.startupEditor": "none",
+        "chat.disableAIFeatures": true,
+        "telemetry.feedback.enabled": false,
+        "files.autoSave": "afterDelay",
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "workbench.editor.highlightModifiedTabs": true,
+        "editor.codeActionsOnSave": {
+            "source.fixAll": "explicit",
+            "source.organizeImports": "explicit"
+        },
+        "[javascript]": {
+            "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[javascriptreact]": {
+            "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[typescript]": {
+            "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[typescriptreact]": {
+            "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[html]": {
+            "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[css]": {
+            "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[scss]": {
+            "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[json]": {
+            "editor.defaultFormatter": "vscode.json-language-features"
+        },
+        "[jsonc]": {
+            "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[markdown]": {
+            "editor.wordWrap": "on",
+            "editor.quickSuggestions": {
+                "other": true,
+                "comments": false,
+                "strings": false
+            }
+        },
+        "[yaml]": {
+            "editor.tabSize": 2,
+            "editor.insertSpaces": true,
+            "editor.formatOnSave": true
+        }
+    }
+}

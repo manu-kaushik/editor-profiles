@@ -4,7 +4,6 @@
     "workbench.iconTheme": "material-icon-theme",
     "window.newWindowProfile": "Default",
     "git.openRepositoryInParentFolders": "never",
-    "claudeCode.preferredLocation": "sidebar",
     "editor.stickyScroll.enabled": true,
     "editor.bracketPairColorization.enabled": true,
     "editor.guides.bracketPairs": "active",
@@ -60,5 +59,6 @@
         "editor.tabSize": 2,
         "editor.insertSpaces": true,
         "editor.formatOnSave": true
-    }
+    },
+    "claudeCode.preferredLocation": "sidebar"
 }

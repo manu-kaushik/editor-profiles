@@ -1,0 +1,15 @@
+{
+    "name": "iOS",
+    "file": "iOS",
+    "extensions": [
+        "swiftlang.swift-vscode"
+    ],
+    "disabledExtensions": [],
+    "settings": {
+        "[swift]": {
+            "editor.tabSize": 4,
+            "editor.insertSpaces": true,
+            "editor.rulers": [120]
+        }
+    }
+}

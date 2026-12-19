@@ -1,0 +1,54 @@
+{
+    "name": "Frontend",
+    "file": "Frontend",
+    "extensions": [
+        "dbaeumer.vscode-eslint",
+        "svelte.svelte-vscode",
+        "astro-build.astro-vscode",
+        "dsznajder.es7-react-js-snippets",
+        "bradlc.vscode-tailwindcss",
+        "formulahendry.auto-rename-tag",
+        "christian-kohler.npm-intellisense",
+        "yoavbls.pretty-ts-errors"
+    ],
+    "disabledExtensions": [],
+    "settings": {
+        "[javascript]": {
+            "editor.defaultFormatter": "esbenp.prettier-vscode",
+            "editor.tabSize": 2,
+            "editor.insertSpaces": true,
+            "editor.rulers": [100]
+        },
+        "[javascriptreact]": {
+            "editor.defaultFormatter": "esbenp.prettier-vscode",
+            "editor.tabSize": 2,
+            "editor.insertSpaces": true,
+            "editor.rulers": [100]
+        },
+        "[typescript]": {
+            "editor.defaultFormatter": "esbenp.prettier-vscode",
+            "editor.tabSize": 2,
+            "editor.insertSpaces": true,
+            "editor.rulers": [100]
+        },
+        "[typescriptreact]": {
+            "editor.defaultFormatter": "esbenp.prettier-vscode",
+            "editor.tabSize": 2,
+            "editor.insertSpaces": true,
+            "editor.rulers": [100]
+        },
+        "[html]": {
+            "editor.defaultFormatter": "esbenp.prettier-vscode",
+            "editor.tabSize": 2,
+            "editor.insertSpaces": true
+        },
+        "[css]": {
+            "editor.defaultFormatter": "esbenp.prettier-vscode",
+            "editor.tabSize": 2,
+            "editor.insertSpaces": true,
+            "editor.formatOnSave": true
+        },
+        "javascript.updateImportsOnFileMove.enabled": "always",
+        "svelte.enable-ts-plugin": true
+    }
+}

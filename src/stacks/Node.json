@@ -1,0 +1,28 @@
+{
+    "name": "Node",
+    "file": "Node",
+    "extensions": [
+        "dbaeumer.vscode-eslint",
+        "christian-kohler.npm-intellisense",
+        "wix.vscode-import-cost",
+        "prisma.prisma"
+    ],
+    "disabledExtensions": [],
+    "settings": {
+        "[javascript]": {
+            "editor.defaultFormatter": "esbenp.prettier-vscode",
+            "editor.tabSize": 2,
+            "editor.insertSpaces": true,
+            "editor.rulers": [100],
+            "editor.formatOnSave": true
+        },
+        "[typescript]": {
+            "editor.defaultFormatter": "esbenp.prettier-vscode",
+            "editor.tabSize": 2,
+            "editor.insertSpaces": true,
+            "editor.rulers": [100],
+            "editor.formatOnSave": true
+        },
+        "javascript.updateImportsOnFileMove.enabled": "always"
+    }
+}

@@ -6,17 +6,21 @@ Profiles for VS Code — each bundles extensions, settings, and keybindings for 
 
 Each `.code-profile` file contains its own **extensions**, **settings**, and **keybindings**. Profile settings layer on top of user settings — profile wins on conflicts. Extensions are **isolated per profile** — installing an extension in one profile does not affect others.
 
+Profiles are generated from [`../src/`](../src/). After editing the source files, run `node scripts/generate-profiles.mjs` from the repository root.
+
 For Cursor IDE, see [Cursor](../cursor/README.md).
 
 ---
 
 ## Profiles
 
-| Profile      | File                             | Purpose                                              |
-| ------------ | -------------------------------- | ---------------------------------------------------- |
+| Profile      | File                                 | Purpose                                              |
+| ------------ | ------------------------------------ | ---------------------------------------------------- |
 | Default      | `profiles/Default.code-profile`      | Catch-all for misc projects                          |
 | Laravel      | `profiles/Laravel.code-profile`      | PHP · Laravel · Livewire · Inertia/React             |
-| Flutter      | `profiles/Flutter.code-profile`      | Dart · Flutter · Android (Java/Kotlin) · iOS (Swift) |
+| Flutter      | `profiles/Flutter.code-profile`      | Dart · Flutter                                       |
+| Android      | `profiles/Android.code-profile`      | Java · Kotlin · Gradle                               |
+| iOS          | `profiles/iOS.code-profile`          | Swift                                                |
 | Frontend     | `profiles/Frontend.code-profile`     | React · Vue · Svelte · Astro · TypeScript            |
 | React Native | `profiles/ReactNative.code-profile`  | React Native · Expo · NativeWind                     |
 | Node         | `profiles/Node.code-profile`         | Node.js · Express · NestJS · Prisma                  |
@@ -100,7 +104,7 @@ General-purpose profile for miscellaneous projects, config editing, scripting, o
 
 **File:** `profiles/Default.code-profile`
 
-### Extensions (14)
+### Extensions (16)
 
 **Universal Tools**
 
@@ -114,6 +118,9 @@ General-purpose profile for miscellaneous projects, config editing, scripting, o
 | Color Highlight     | `naumovs.color-highlight`             | Highlights color values inline                     |
 | Material Icon Theme | `pkief.material-icon-theme`           | File/folder icons                                  |
 | DotENV              | `mikestead.dotenv`                    | Syntax highlighting for `.env` files               |
+| EditorConfig        | `editorconfig.editorconfig`           | Apply `.editorconfig` formatting rules             |
+| Prettier            | `esbenp.prettier-vscode`              | Formatter for JS, TS, HTML, CSS, and JSON          |
+| Claude Code         | `anthropic.claude-code`               | Claude Code sidebar                                |
 
 **Markdown & YAML**
 
@@ -128,8 +135,7 @@ General-purpose profile for miscellaneous projects, config editing, scripting, o
 | --------------- | ------------------------------------ | ------------------------------------------------ |
 | Dev Containers  | `ms-vscode-remote.remote-containers` | Run VS Code fully inside a Docker container      |
 | WSL             | `ms-vscode-remote.remote-wsl`        | Develop inside Windows Subsystem for Linux       |
-| Docker          | `ms-azuretools.vscode-docker`        | Dockerfile/compose support, container management |
-| Container Tools | `ms-azuretools.vscode-containers`    | Extended container management UI                 |
+| Container Tools | `ms-azuretools.vscode-containers`    | Dockerfile, Compose, and container management    |
 
 ### Settings highlights
 
@@ -146,7 +152,7 @@ Python development — scripts, web backends (Django/FastAPI/Flask), data work, 
 
 **File:** `profiles/Python.code-profile`
 
-### Extensions (20)
+### Extensions (21)
 
 **Python Core**
 
@@ -168,7 +174,7 @@ Python development — scripts, web backends (Django/FastAPI/Flask), data work, 
 | --------- | -------------------- | ------------------------------------------------ |
 | Jupyter   | `ms-toolsai.jupyter` | Run `.ipynb` notebooks inline, cell-by-cell output |
 
-**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown, YAML, Dev Containers, WSL, Docker, Color Highlight, Image Preview, Material Icons, DotENV.
+**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown, YAML, Dev Containers, WSL, Container Tools, Color Highlight, Image Preview, Material Icons, DotENV, EditorConfig, Prettier, Claude Code.
 
 ### Settings highlights
 
@@ -183,7 +189,7 @@ Backend JavaScript/TypeScript development. Covers Express, Fastify, NestJS, and 
 
 **File:** `profiles/Node.code-profile`
 
-### Extensions (20)
+### Extensions (21)
 
 **Language & Linting**
 
@@ -207,7 +213,7 @@ Backend JavaScript/TypeScript development. Covers Express, Fastify, NestJS, and 
 | DotENV           | `mikestead.dotenv`                  | Syntax highlighting for `.env` files         |
 | Prisma           | `prisma.prisma`                     | Prisma schema syntax, formatting, autocomplete |
 
-**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown, YAML, Dev Containers, WSL, Docker, Color Highlight, Image Preview, Material Icons, DotENV.
+**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown, YAML, Dev Containers, WSL, Container Tools, Color Highlight, Image Preview, Material Icons, DotENV, EditorConfig, Prettier, Claude Code.
 
 ### Settings highlights
 
@@ -223,20 +229,21 @@ Full-stack Laravel development — PHP backend, Blade templates, Livewire compon
 
 **File:** `profiles/Laravel.code-profile`
 
-### Extensions (27)
+### Extensions (29)
 
 **PHP & Laravel Core**
 
-| Extension              | ID                                     | Purpose                                              |
-| ---------------------- | -------------------------------------- | ---------------------------------------------------- |
-| PHP Intelephense       | `bmewburn.vscode-intelephense-client`  | PHP language server — completions, go-to-def, refactor |
-| Laravel                | `laravel.vscode-laravel`               | Route resolution, view/config/component navigation   |
-| Laravel Blade          | `onecentlin.laravel-blade`             | Blade syntax highlighting and snippets               |
-| PHP Debug              | `xdebug.php-debug`                     | Xdebug integration for step debugging                |
-| PHP CS Fixer           | `junstyle.php-cs-fixer`                | Auto-format PHP files on save (PSR-12)              |
-| PHP DocBlocker         | `neilbrayfield.php-docblocker`         | Generate PHPDoc blocks for functions/classes         |
-| PHP Namespace Resolver | `mehedidracula.php-namespace-resolver` | Auto-import and resolve PHP namespaces               |
-| Better PHPUnit         | `calebporzio.better-phpunit`           | Run PHPUnit tests from the editor                    |
+| Extension                    | ID                                     | Purpose                                              |
+| ---------------------------- | -------------------------------------- | ---------------------------------------------------- |
+| PHP Intelephense             | `bmewburn.vscode-intelephense-client`  | PHP language server — completions, go-to-def, refactor |
+| Laravel                      | `laravel.vscode-laravel`               | Route resolution, view/config/component navigation, Blade support |
+| PHP Debug                    | `xdebug.php-debug`                     | Xdebug integration for step debugging                |
+| Laravel Pint                 | `open-southeners.laravel-pint`         | Format PHP files on save with Laravel Pint           |
+| PHPStan                      | `SanderRonde.phpstan-vscode`           | PHPStan diagnostics in the editor                    |
+| PHPUnit & Pest Test Explorer | `recca0120.vscode-phpunit`             | Run PHPUnit and Pest tests from Test Explorer        |
+| Better PHPUnit               | `calebporzio.better-phpunit`           | Run PHPUnit tests from the editor                    |
+| PHP DocBlocker               | `neilbrayfield.php-docblocker`         | Generate PHPDoc blocks for functions/classes         |
+| PHP Namespace Resolver       | `mehedidracula.php-namespace-resolver` | Auto-import and resolve PHP namespaces               |
 
 **Frontend (Inertia/React/Tailwind)**
 
@@ -248,12 +255,12 @@ Full-stack Laravel development — PHP backend, Blade templates, Livewire compon
 | Auto Rename Tag           | `formulahendry.auto-rename-tag`   | Renames matching HTML/JSX closing tag |
 | HTML CSS Support          | `ecmel.vscode-html-css`           | CSS class autocomplete in HTML/Blade |
 
-**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown, YAML, Dev Containers, WSL, Docker, Color Highlight, Image Preview, Material Icons, DotENV.
+**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown, YAML, Dev Containers, WSL, Container Tools, Color Highlight, Image Preview, Material Icons, DotENV, EditorConfig, Claude Code.
 
 ### Settings highlights
 
-- Intelephense configured for PHP 8.2 with Laravel and PHPUnit stubs
-- PHP: 4-space indent, 120-char limit, PHP CS Fixer on save
+- Intelephense configured for PHP 8.4 with Laravel and PHPUnit stubs
+- PHP: 4-space indent, 120-char limit, Laravel Pint on save
 - JS/JSX: 2-space indent, 100-char limit, Prettier on save
 - Xdebug requires `xdebug.mode=debug` in `php.ini` and a `launch.json`
 
@@ -261,11 +268,11 @@ Full-stack Laravel development — PHP backend, Blade templates, Livewire compon
 
 ## Flutter
 
-Cross-platform mobile development with Flutter/Dart. Includes native Android tooling (Java, Kotlin, Gradle) and native iOS tooling (Swift).
+Cross-platform mobile development with Flutter/Dart. Native Android and iOS tooling live in the Android and iOS profiles.
 
 **File:** `profiles/Flutter.code-profile`
 
-### Extensions (22)
+### Extensions (20)
 
 **Flutter & Dart**
 
@@ -274,8 +281,26 @@ Cross-platform mobile development with Flutter/Dart. Includes native Android too
 | Flutter                  | `dart-code.flutter`             | Hot reload, device picker, flutter run/test          |
 | Dart                     | `dart-code.dart-code`           | Dart language server — completions, diagnostics, pub |
 | Awesome Flutter Snippets | `nash.awesome-flutter-snippets` | Snippets for widgets, providers, etc.                |
+| Pubspec Assist           | `jeroen-meijer.pubspec-assist`  | Add and update Dart/Flutter package dependencies     |
 
-**Android (Java / Kotlin / Gradle)**
+**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown, YAML, Dev Containers, WSL, Container Tools, Color Highlight, Image Preview, Material Icons, DotENV, EditorConfig, Prettier, Claude Code.
+
+### Settings highlights
+
+- Dart: 2-space indent, 80-char ruler, format on save and on type, organize imports on save
+- Color Highlight is installed and disabled in this profile
+- Hot reload: `r` in terminal during `flutter run`, or via the Flutter toolbar
+- Device picker in the bottom status bar
+
+---
+
+## Android
+
+Native Android development with Java, Kotlin, and Gradle. Use this profile when editing platform code; Dart and Flutter tooling stay on the Flutter profile.
+
+**File:** `profiles/Android.code-profile`
+
+### Extensions (19)
 
 | Extension                 | ID                      | Purpose                                    |
 | ------------------------- | ----------------------- | ------------------------------------------ |
@@ -283,20 +308,32 @@ Cross-platform mobile development with Flutter/Dart. Includes native Android too
 | Kotlin                    | `fwcd.kotlin`           | Kotlin syntax, diagnostics, run/debug      |
 | Gradle for Java           | `vscjava.vscode-gradle` | Gradle task runner, build scripts          |
 
-**iOS (Swift)**
+**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown, YAML, Dev Containers, WSL, Container Tools, Color Highlight, Image Preview, Material Icons, DotENV, EditorConfig, Prettier, Claude Code.
+
+### Settings highlights
+
+- Java/Kotlin: 4-space indent, 120-char rulers
+- Groovy: 4-space indent
+
+---
+
+## iOS
+
+Native iOS development with Swift. Use this profile when editing platform code; Dart and Flutter tooling stay on the Flutter profile.
+
+**File:** `profiles/iOS.code-profile`
+
+### Extensions (17)
 
 | Extension | ID                       | Purpose                              |
 | --------- | ------------------------ | ------------------------------------ |
 | Swift     | `swiftlang.swift-vscode` | Swift language server, completions   |
 
-**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown, YAML, Dev Containers, WSL, Docker, Color Highlight, Image Preview, Material Icons, DotENV.
+**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown, YAML, Dev Containers, WSL, Container Tools, Color Highlight, Image Preview, Material Icons, DotENV, EditorConfig, Prettier, Claude Code.
 
 ### Settings highlights
 
-- Dart: 2-space indent, 80-char ruler, format on save and on type, organize imports on save
-- Java/Kotlin/Swift: 4-space indent, 120-char rulers
-- Hot reload: `r` in terminal during `flutter run`, or via the Flutter toolbar
-- Device picker in the bottom status bar
+- Swift: 4-space indent, 120-char ruler
 
 ---
 
@@ -306,7 +343,7 @@ JavaScript/TypeScript frontend development. Covers React, Vue, Svelte, Astro, an
 
 **File:** `profiles/Frontend.code-profile`
 
-### Extensions (26)
+### Extensions (25)
 
 **Language Servers & Linting**
 
@@ -330,11 +367,10 @@ JavaScript/TypeScript frontend development. Covers React, Vue, Svelte, Astro, an
 | ES7+ React Snippets       | `dsznajder.es7-react-js-snippets`   | React/JSX snippets                    |
 | Tailwind CSS IntelliSense | `bradlc.vscode-tailwindcss`         | Class autocomplete, hover preview     |
 | Auto Rename Tag           | `formulahendry.auto-rename-tag`     | Renames matching HTML/JSX closing tag |
-| HTML CSS Support          | `ecmel.vscode-html-css`             | CSS class/id autocomplete in HTML     |
 | npm Intellisense          | `christian-kohler.npm-intellisense` | Autocomplete npm package names        |
-| Import Cost               | `wix.vscode-import-cost`            | Shows bundle size of each import      |
+| Pretty TypeScript Errors  | `yoavbls.pretty-ts-errors`          | Readable TypeScript error messages    |
 
-**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown, YAML, Dev Containers, WSL, Docker, Color Highlight, Image Preview, Material Icons, DotENV.
+**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown, YAML, Dev Containers, WSL, Container Tools, Color Highlight, Image Preview, Material Icons, DotENV, EditorConfig, Claude Code.
 
 ### Settings highlights
 
@@ -351,7 +387,7 @@ Cross-platform mobile development with React Native. Covers bare workflow and Ex
 
 **File:** `profiles/ReactNative.code-profile`
 
-### Extensions (21)
+### Extensions (23)
 
 **React Native Core**
 
@@ -371,7 +407,7 @@ Cross-platform mobile development with React Native. Covers bare workflow and Ex
 | Auto Rename Tag           | `formulahendry.auto-rename-tag`     | Renames matching JSX closing tag     |
 | npm Intellisense          | `christian-kohler.npm-intellisense` | Autocomplete npm package names       |
 
-**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown, YAML, Dev Containers, WSL, Docker, Color Highlight, Image Preview, Material Icons.
+**Universal:** GitLens, Error Lens, Todo Tree, Path Intellisense, Markdown, YAML, Dev Containers, WSL, Container Tools, Color Highlight, Image Preview, Material Icons, DotENV, EditorConfig, Claude Code.
 
 ### Settings highlights
 
@@ -410,6 +446,8 @@ Every profile includes these tools:
 | `pkief.material-icon-theme`           | File icons                             |
 | `naumovs.color-highlight`             | Inline CSS color swatches              |
 | `kisstkondoros.vscode-gutter-preview` | Image preview in gutter                |
-| `ms-azuretools.vscode-docker`         | Docker management                      |
 | `ms-azuretools.vscode-containers`     | Container tools                        |
 | `mikestead.dotenv`                    | `.env` file syntax highlighting        |
+| `editorconfig.editorconfig`           | EditorConfig formatting rules          |
+| `esbenp.prettier-vscode`              | Prettier formatter                     |
+| `anthropic.claude-code`               | Claude Code sidebar                    |

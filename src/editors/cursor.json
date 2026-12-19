@@ -1,0 +1,17 @@
+{
+    "id": "cursor",
+    "profilesDir": "cursor/profiles",
+    "settingsPath": "cursor/settings.json",
+    "includeUuid": true,
+    "extensions": [],
+    "settings": {},
+    "keybindings": [],
+    "stackExtensions": {},
+    "stackSettings": {
+        "Python": {
+            "python.languageServer": "None"
+        }
+    },
+    "userSettingsExclude": [],
+    "profileSettingsExtras": []
+}
